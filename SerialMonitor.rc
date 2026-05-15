@@ -1,0 +1,116 @@
+// ═══════════════════════════════════════════════════════════════════
+// SerialMonitor.rc  —  Resource Script
+//
+// This file defines the VISUAL LAYOUT of the dialog window.
+// It's the "blueprint" for what the dialog looks like.
+//
+// Visual Studio normally generates and edits this via the
+// drag-and-drop dialog editor. You can paste this file instead.
+//
+// UNITS: All positions/sizes in dialog units (DU), not pixels.
+//   1 DU ≈ 1.5–2 pixels depending on system font size.
+//
+// DIALOG STATEMENT:
+//   DIALOGEX x, y, width, height
+//   x,y = position on screen (ignored for centered dialogs)
+//   width = 520 DU ≈ 780 pixels
+//   height = 360 DU ≈ 540 pixels
+// ═══════════════════════════════════════════════════════════════════
+#include "afxres.h"
+#include "resource.h"
+
+// ─── Icon Resources ──────────────────────────────────────────────
+// IDR_MAINFRAME must be defined here to match the declaration in
+// resource.h (#define IDR_MAINFRAME 128).
+// MFC looks for this icon to display in the title bar and taskbar.
+// AFX_IDI_STD_FRAME is the standard MFC fallback icon name.
+// Both point to the same .ico file inside the res\ subfolder.
+// The res\ folder and SerialMonitor.ico are auto-created by VS
+// when you create an MFC project — keep them from the VS project.
+IDR_MAINFRAME        ICON    "res\\SerialMonitor.ico"
+AFX_IDI_STD_FRAME    ICON    "res\\SerialMonitor.ico"
+
+// ─── Required MFC includes ───────────────────────────────────────
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+// ═══════════════════════════════════════════════════════════════════
+// MAIN DIALOG DEFINITION
+// ═══════════════════════════════════════════════════════════════════
+IDD_SERIALMONITOR_DIALOG DIALOGEX 0, 0, 520, 360
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+EXSTYLE WS_EX_APPWINDOW
+CAPTION "MFC Serial Port Monitor"
+FONT 9, "Consolas", 400, 0, 0x1
+
+BEGIN
+    // ── Row 1: Connection Controls ────────────────────────
+    // Labels (IDC_STATIC = -1, no unique ID needed for read-only text)
+    LTEXT           "Port:", IDC_STATIC,           7,   9,  22, 10
+    COMBOBOX        IDC_COMBO_PORT,               33,   7,  55, 120,
+                    CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+
+    LTEXT           "Baud:", IDC_STATIC,           94,  9,  26, 10
+    COMBOBOX        IDC_COMBO_BAUD,               124,  7,  60, 120,
+                    CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+
+    LTEXT           "Parity:", IDC_STATIC,        191,  9,  30, 10
+    COMBOBOX        IDC_COMBO_PARITY,             225,  7,  55, 80,
+                    CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+
+    PUSHBUTTON      "Connect",    IDC_BTN_CONNECT,    288,  6,  60, 14
+    PUSHBUTTON      "Disconnect", IDC_BTN_DISCONNECT, 354,  6,  60, 14
+
+    // ── Row 2: Log Area ───────────────────────────────────
+    // The big scrollable list box. Uses LBS_NOINTEGRALHEIGHT so
+    // it doesn't snap to item height increments (fills space cleanly).
+    LISTBOX         IDC_LIST_LOG,
+                    7, 27, 506, 290,
+                    LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_HSCROLL |
+                    WS_BORDER | WS_TABSTOP
+
+    // ── Row 3: Send Controls ──────────────────────────────
+    EDITTEXT        IDC_EDIT_SEND,                  7, 323, 380, 13,
+                    ES_AUTOHSCROLL | WS_BORDER | WS_TABSTOP
+
+    PUSHBUTTON      "Send",       IDC_BTN_SEND,   394, 322,  50, 14
+    PUSHBUTTON      "Save Log",   IDC_BTN_SAVE,   450, 322,  56, 14
+
+    // ── Row 4: Status Bar ─────────────────────────────────
+    // IDC_STATIC_STATUS needs a UNIQUE ID so we can call
+    // m_staticStatus.SetWindowText() on it.
+    LTEXT           "Status: Disconnected",
+                    IDC_STATIC_STATUS,              7, 344, 506, 10,
+                    SS_LEFTNOWORDWRAP
+END
+
+
+// ─── App Version Info ────────────────────────────────────────────
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,0,0,0
+ PRODUCTVERSION 1,0,0,0
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS 0x40004L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName",      "tonmoy197"
+            VALUE "FileDescription",  "MFC Serial Port Monitor"
+            VALUE "FileVersion",      "1.0.0.0"
+            VALUE "ProductName",      "SerialMonitor"
+            VALUE "ProductVersion",   "1.0.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
+
+#endif    // LANGUAGE
+
